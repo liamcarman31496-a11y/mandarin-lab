@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F3ED">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Mandarin Lab">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+    <title>Mandarin Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-symbol" lang="zh-Hans">学</span>
+                <div>
+                    <h1>Mandarin Lab</h1>
+                    <p>Personal language learning</p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <button class="nav-button active" data-page="today">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+                </svg>
+                <span>Today</span>
+            </button>
+
+            <button class="nav-button" data-page="vocabulary">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <rect x="6" y="3" width="15" height="15" rx="2"/>
+                    <path d="M3 7V19A2 2 0 0 0 5 21H17"/>
+                    <path d="M10 8H17M10 12H15"/>
+                </svg>
+                <span class="nav-label-desktop">Vocabulary</span>
+                <span class="nav-label-mobile">Words</span>
+            </button>
+
+            <button class="nav-button" data-page="lessons">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 6C9 3 5 3 2 4V19C6 18 9 18 12 21"/>
+                    <path d="M12 6C15 3 19 3 22 4V19C18 18 15 18 12 21"/>
+                    <path d="M12 6V21"/>
+                </svg>
+                <span>Lessons</span>
+            </button>
+
+            <button class="nav-button" data-page="phonetics">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M3 10V14M7.5 6V18M12 3V21M16.5 6V18M21 10V14"/>
+                </svg>
+                <span class="nav-label-desktop">Pinyin &amp; Phonetics</span>
+                <span class="nav-label-mobile">Sounds</span>
+            </button>
+
+            <button class="nav-button" data-page="practice">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M20 11.5A8.5 8.5 0 0 1 11.5 20
+                             A9 9 0 0 1 8 19.3L3 21L4.7 16
+                             A8.5 8.5 0 1 1 20 11.5Z"/>
+                    <path d="M8 10H15M8 14H12"/>
+                </svg>
+                <span>Practice</span>
+            </button>
+
+            <button class="nav-button" data-page="more">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <circle cx="5" cy="12" r="1.5"/>
+                    <circle cx="12" cy="12" r="1.5"/>
+                    <circle cx="19" cy="12" r="1.5"/>
+                </svg>
+                <span>More</span>
+            </button>
+
+        </nav>
+
+        <main id="page-content" class="page-content">
+            <section class="page">
+                <h2>Today</h2>
+                <p>Your daily Mandarin training.</p>
+            </section>
+        </main>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

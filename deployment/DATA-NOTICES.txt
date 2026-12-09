@@ -1,0 +1,19 @@
+Mandarin Lab deployment data notices
+
+The tone-attestation table is an adaptation of CC-CEDICT (snapshot
+2026-12-07T06:04:36Z), published by MDBG and maintained by its contributors.
+It aggregates counts of dictionary readings into a syllable and tone table.
+CC-CEDICT credits Paul Andrew Denisowski's CEDICT (1997, 1998).
+Source: https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+License for the original and the derived attestation table:
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The optionally packaged pronunciation example library incorporates
+CC-CEDICT text, filters and ranks it, and includes frequency-derived ordering
+and metadata. The availability of this optional build flag does not grant
+redistribution rights. Keep it excluded absent permission for the intended
+use. The raw input dictionaries and frequency tables are never packaged.
+
+The bundled FSRS module uses ts-fsrs and @open-spaced-repetition/srs-kit.
+See the accompanying license notices under vendor/licenses/.

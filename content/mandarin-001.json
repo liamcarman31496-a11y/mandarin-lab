@@ -1,0 +1,2488 @@
+{
+    "schemaVersion": 1,
+    "id": "mandarin-001",
+    "version": 2,
+    "title": "Foundational Mandarin",
+    "description": "Build useful beginner sentences for everyday conversations.",
+    "language": "zh-CN",
+    "level": "beginner",
+    "prerequisites": [],
+    "vocabulary": [
+        {
+            "id": "zh-xiang-001",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meanings": [
+                "to want to",
+                "to think"
+            ],
+            "partOfSpeech": "verb",
+            "tags": [
+                "desire",
+                "essential"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我想学习中文。",
+                    "pinyin": "Wǒ xiǎng xuéxí Zhōngwén.",
+                    "translation": "I want to study Chinese."
+                }
+            ],
+            "usage": "In this unit, 想 precedes an action phrase.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "want to"
+            }
+        },
+        {
+            "id": "zh-xihuan-001",
+            "hanzi": "喜欢",
+            "pinyin": "xǐhuan",
+            "meanings": [
+                "to like"
+            ],
+            "partOfSpeech": "verb",
+            "tags": [
+                "preference",
+                "essential"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我喜欢喝茶。",
+                    "pinyin": "Wǒ xǐhuan hē chá.",
+                    "translation": "I like drinking tea."
+                }
+            ],
+            "usage": "Use 喜欢 with an activity or something you like. The last syllable is light in this reading.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "like"
+            }
+        },
+        {
+            "id": "zh-xuexi-001",
+            "hanzi": "学习",
+            "pinyin": "xuéxí",
+            "meanings": [
+                "to study",
+                "to learn"
+            ],
+            "partOfSpeech": "verb",
+            "tags": [
+                "activity",
+                "education"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我学习中文。",
+                    "pinyin": "Wǒ xuéxí Zhōngwén.",
+                    "translation": "I study Chinese."
+                }
+            ],
+            "usage": "A common longer form alongside 学.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "study",
+                "thirdPerson": "studies",
+                "gerund": "studying",
+                "accepts": [
+                    "language",
+                    "study"
+                ],
+                "lemma": "study"
+            }
+        },
+        {
+            "id": "zh-he-001",
+            "hanzi": "喝",
+            "pinyin": "hē",
+            "meanings": [
+                "to drink"
+            ],
+            "partOfSpeech": "verb",
+            "tags": [
+                "activity",
+                "food"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我想喝茶。",
+                    "pinyin": "Wǒ xiǎng hē chá.",
+                    "translation": "I want to drink tea."
+                }
+            ],
+            "usage": "Use with a drink, such as 茶 or 水.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "drink",
+                "thirdPerson": "drinks",
+                "gerund": "drinking",
+                "accepts": [
+                    "drink"
+                ]
+            }
+        },
+        {
+            "id": "zh-wo-001",
+            "hanzi": "我",
+            "pinyin": "wǒ",
+            "meanings": [
+                "I",
+                "me"
+            ],
+            "partOfSpeech": "pronoun",
+            "tags": [
+                "subject",
+                "essential"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我想学习中文。",
+                    "pinyin": "Wǒ xiǎng xuéxí Zhōngwén.",
+                    "translation": "I want to study Chinese."
+                }
+            ],
+            "usage": "Use 我 for yourself.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "I",
+                "person": "first"
+            }
+        },
+        {
+            "id": "zh-zhongwen-001",
+            "hanzi": "中文",
+            "pinyin": "Zhōngwén",
+            "meanings": [
+                "Chinese language"
+            ],
+            "partOfSpeech": "noun",
+            "tags": [
+                "language"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我想学习中文。",
+                    "pinyin": "Wǒ xiǎng xuéxí Zhōngwén.",
+                    "translation": "I want to study Chinese."
+                }
+            ],
+            "usage": "A name for the Chinese language.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "Chinese",
+                "traits": [
+                    "language",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-cha-001",
+            "hanzi": "茶",
+            "pinyin": "chá",
+            "meanings": [
+                "tea"
+            ],
+            "partOfSpeech": "noun",
+            "tags": [
+                "beverage"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我喜欢喝茶。",
+                    "pinyin": "Wǒ xǐhuan hē chá.",
+                    "translation": "I like drinking tea."
+                }
+            ],
+            "usage": "Use with 喝 or 喜欢.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "tea",
+                "traits": [
+                    "drink",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-ni-001",
+            "hanzi": "你",
+            "pinyin": "nǐ",
+            "partOfSpeech": "pronoun",
+            "meanings": [
+                "you"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你看书。",
+                    "pinyin": "Nǐ kàn shū.",
+                    "translation": "You read books."
+                }
+            ],
+            "usage": "Use 你 for one person you are addressing.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "you",
+                "person": "second"
+            }
+        },
+        {
+            "id": "zh-ta-he-001",
+            "hanzi": "他",
+            "pinyin": "tā",
+            "partOfSpeech": "pronoun",
+            "meanings": [
+                "he"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他听音乐。",
+                    "pinyin": "Tā tīng yīnyuè.",
+                    "translation": "He listens to music."
+                }
+            ],
+            "usage": "In speech 他 and 她 sound alike. Hanzi distinguishes them here.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "he",
+                "person": "third"
+            }
+        },
+        {
+            "id": "zh-ta-she-001",
+            "hanzi": "她",
+            "pinyin": "tā",
+            "partOfSpeech": "pronoun",
+            "meanings": [
+                "she"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "她看电影。",
+                    "pinyin": "Tā kàn diànyǐng.",
+                    "translation": "She watches films."
+                }
+            ],
+            "usage": "In speech 他 and 她 sound alike. Hanzi distinguishes them here.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "she",
+                "person": "third"
+            }
+        },
+        {
+            "id": "zh-women-001",
+            "hanzi": "我们",
+            "pinyin": "wǒmen",
+            "partOfSpeech": "pronoun",
+            "meanings": [
+                "we"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我们吃饭。",
+                    "pinyin": "Wǒmen chī fàn.",
+                    "translation": "We have meals."
+                }
+            ],
+            "usage": "们 is unstressed here. 我们 includes the speaker.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "we",
+                "person": "plural"
+            }
+        },
+        {
+            "id": "zh-tamen-001",
+            "hanzi": "他们",
+            "pinyin": "tāmen",
+            "partOfSpeech": "pronoun",
+            "meanings": [
+                "they"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他们学习中文。",
+                    "pinyin": "Tāmen xuéxí Zhōngwén.",
+                    "translation": "They study Chinese."
+                }
+            ],
+            "usage": "Refers to a group of men or a mixed group in writing.",
+            "sentenceRole": {
+                "kind": "subject",
+                "gloss": "they",
+                "person": "plural"
+            }
+        },
+        {
+            "id": "zh-chi-001",
+            "hanzi": "吃",
+            "pinyin": "chī",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "eat"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我吃面条。",
+                    "pinyin": "Wǒ chī miàntiáo.",
+                    "translation": "I eat noodles."
+                }
+            ],
+            "usage": "Use with food. 吃饭 can mean having a meal.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "eat",
+                "thirdPerson": "eats",
+                "gerund": "eating",
+                "accepts": [
+                    "food"
+                ]
+            }
+        },
+        {
+            "id": "zh-kan-001",
+            "hanzi": "看",
+            "pinyin": "kàn",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "watch"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你看书。",
+                    "pinyin": "Nǐ kàn shū.",
+                    "translation": "You read books."
+                }
+            ],
+            "usage": "看书 means read books. 看电影 means watch films.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "watch",
+                "thirdPerson": "watches",
+                "gerund": "watching",
+                "accepts": [
+                    "visual"
+                ]
+            }
+        },
+        {
+            "id": "zh-xue-001",
+            "hanzi": "学",
+            "pinyin": "xué",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "study"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他们学中文。",
+                    "pinyin": "Tāmen xué Zhōngwén.",
+                    "translation": "They study Chinese."
+                }
+            ],
+            "usage": "学中文 and 学习中文 both express studying Chinese.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "study",
+                "thirdPerson": "studies",
+                "gerund": "studying",
+                "accepts": [
+                    "language",
+                    "study"
+                ],
+                "lemma": "study"
+            }
+        },
+        {
+            "id": "zh-ting-001",
+            "hanzi": "听",
+            "pinyin": "tīng",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "listen to"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他听音乐。",
+                    "pinyin": "Tā tīng yīnyuè.",
+                    "translation": "He listens to music."
+                }
+            ],
+            "usage": "Use for listening to something, such as 音乐.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "listen to",
+                "thirdPerson": "listens to",
+                "gerund": "listening to",
+                "accepts": [
+                    "audio"
+                ]
+            }
+        },
+        {
+            "id": "zh-shuo-001",
+            "hanzi": "说",
+            "pinyin": "shuō",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "speak"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你说英语。",
+                    "pinyin": "Nǐ shuō Yīngyǔ.",
+                    "translation": "You speak English."
+                }
+            ],
+            "usage": "Use for speaking a language, such as 中文.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "speak",
+                "thirdPerson": "speaks",
+                "gerund": "speaking",
+                "accepts": [
+                    "language"
+                ]
+            }
+        },
+        {
+            "id": "zh-xie-001",
+            "hanzi": "写",
+            "pinyin": "xiě",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "write"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我们写汉字。",
+                    "pinyin": "Wǒmen xiě Hànzì.",
+                    "translation": "We write Chinese characters."
+                }
+            ],
+            "usage": "Use 写汉字 when talking about writing characters.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "write",
+                "thirdPerson": "writes",
+                "gerund": "writing",
+                "accepts": [
+                    "writing"
+                ]
+            }
+        },
+        {
+            "id": "zh-da-001",
+            "hanzi": "打",
+            "pinyin": "dǎ",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "play"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他们打篮球。",
+                    "pinyin": "Tāmen dǎ lánqiú.",
+                    "translation": "They play basketball."
+                }
+            ],
+            "usage": "With 篮球, 打 means to play the sport.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "play",
+                "thirdPerson": "plays",
+                "gerund": "playing",
+                "accepts": [
+                    "ball"
+                ]
+            }
+        },
+        {
+            "id": "zh-mai-001",
+            "hanzi": "买",
+            "pinyin": "mǎi",
+            "partOfSpeech": "verb",
+            "meanings": [
+                "buy"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我买苹果。",
+                    "pinyin": "Wǒ mǎi píngguǒ.",
+                    "translation": "I buy apples."
+                }
+            ],
+            "usage": "Use when buying items such as 苹果 or 牛奶.",
+            "sentenceRole": {
+                "kind": "action",
+                "gloss": "buy",
+                "thirdPerson": "buys",
+                "gerund": "buying",
+                "accepts": [
+                    "buyable"
+                ]
+            }
+        },
+        {
+            "id": "zh-shui-001",
+            "hanzi": "水",
+            "pinyin": "shuǐ",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "water"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你喝水。",
+                    "pinyin": "Nǐ hē shuǐ.",
+                    "translation": "You drink water."
+                }
+            ],
+            "usage": "Use with 喝.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "water",
+                "traits": [
+                    "drink"
+                ]
+            }
+        },
+        {
+            "id": "zh-kafei-001",
+            "hanzi": "咖啡",
+            "pinyin": "kāfēi",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "coffee"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我不喝咖啡。",
+                    "pinyin": "Wǒ bù hē kāfēi.",
+                    "translation": "I do not drink coffee."
+                }
+            ],
+            "usage": "Use with 喝, 买, or 喜欢.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "coffee",
+                "traits": [
+                    "drink",
+                    "buyable",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-fan-001",
+            "hanzi": "饭",
+            "pinyin": "fàn",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "meals"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我们吃饭。",
+                    "pinyin": "Wǒmen chī fàn.",
+                    "translation": "We have meals."
+                }
+            ],
+            "usage": "吃饭 commonly means having a meal.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "meals",
+                "traits": [
+                    "food"
+                ],
+                "actionGlosses": {
+                    "吃": {
+                        "gloss": "have",
+                        "thirdPerson": "has",
+                        "gerund": "having"
+                    }
+                }
+            }
+        },
+        {
+            "id": "zh-miantiao-001",
+            "hanzi": "面条",
+            "pinyin": "miàntiáo",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "noodles"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我吃面条。",
+                    "pinyin": "Wǒ chī miàntiáo.",
+                    "translation": "I eat noodles."
+                }
+            ],
+            "usage": "Use with 吃 or 喜欢.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "noodles",
+                "traits": [
+                    "food",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-shu-001",
+            "hanzi": "书",
+            "pinyin": "shū",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "books"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你看书。",
+                    "pinyin": "Nǐ kàn shū.",
+                    "translation": "You read books."
+                }
+            ],
+            "usage": "After 看, 书 makes the meaning ‘read’.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "books",
+                "traits": [
+                    "visual",
+                    "buyable",
+                    "likeable"
+                ],
+                "actionGlosses": {
+                    "看": {
+                        "gloss": "read",
+                        "thirdPerson": "reads",
+                        "gerund": "reading"
+                    }
+                }
+            }
+        },
+        {
+            "id": "zh-dianying-001",
+            "hanzi": "电影",
+            "pinyin": "diànyǐng",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "films"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "她看电影。",
+                    "pinyin": "Tā kàn diànyǐng.",
+                    "translation": "She watches films."
+                }
+            ],
+            "usage": "看电影 means ‘watch films’.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "films",
+                "traits": [
+                    "visual",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-yingyu-001",
+            "hanzi": "英语",
+            "pinyin": "Yīngyǔ",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "English"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你说英语。",
+                    "pinyin": "Nǐ shuō Yīngyǔ.",
+                    "translation": "You speak English."
+                }
+            ],
+            "usage": "A name for the English language.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "English",
+                "traits": [
+                    "language",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-yinyue-001",
+            "hanzi": "音乐",
+            "pinyin": "yīnyuè",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "music"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他听音乐。",
+                    "pinyin": "Tā tīng yīnyuè.",
+                    "translation": "He listens to music."
+                }
+            ],
+            "usage": "听音乐 means ‘listen to music’.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "music",
+                "traits": [
+                    "audio",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-hanzi-001",
+            "hanzi": "汉字",
+            "pinyin": "Hànzì",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "Chinese characters"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我们写汉字。",
+                    "pinyin": "Wǒmen xiě Hànzì.",
+                    "translation": "We write Chinese characters."
+                }
+            ],
+            "usage": "写汉字 means ‘write Chinese characters’.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "Chinese characters",
+                "traits": [
+                    "writing",
+                    "study"
+                ]
+            }
+        },
+        {
+            "id": "zh-lanqiu-001",
+            "hanzi": "篮球",
+            "pinyin": "lánqiú",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "basketball"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他们打篮球。",
+                    "pinyin": "Tāmen dǎ lánqiú.",
+                    "translation": "They play basketball."
+                }
+            ],
+            "usage": "打篮球 means ‘play basketball’.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "basketball",
+                "traits": [
+                    "ball",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-pingguo-001",
+            "hanzi": "苹果",
+            "pinyin": "píngguǒ",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "apples"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我买苹果。",
+                    "pinyin": "Wǒ mǎi píngguǒ.",
+                    "translation": "I buy apples."
+                }
+            ],
+            "usage": "Use with 吃 or 买.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "apples",
+                "traits": [
+                    "food",
+                    "buyable",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-niunai-001",
+            "hanzi": "牛奶",
+            "pinyin": "niúnǎi",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "milk"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "她喜欢牛奶。",
+                    "pinyin": "Tā xǐhuan niúnǎi.",
+                    "translation": "She likes milk."
+                }
+            ],
+            "usage": "Use with 喝 or 买.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "milk",
+                "traits": [
+                    "drink",
+                    "buyable",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-lvcha-001",
+            "hanzi": "绿茶",
+            "pinyin": "lǜchá",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "green tea"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我喜欢绿茶。",
+                    "pinyin": "Wǒ xǐhuan lǜchá.",
+                    "translation": "I like green tea."
+                }
+            ],
+            "usage": "Use to specify green tea rather than tea generally.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "green tea",
+                "traits": [
+                    "drink",
+                    "buyable",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-guozhi-001",
+            "hanzi": "果汁",
+            "pinyin": "guǒzhī",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "fruit juice"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他喜欢果汁。",
+                    "pinyin": "Tā xǐhuan guǒzhī.",
+                    "translation": "He likes fruit juice."
+                }
+            ],
+            "usage": "Use with 喝 or 喜欢.",
+            "sentenceRole": {
+                "kind": "object",
+                "gloss": "fruit juice",
+                "traits": [
+                    "drink",
+                    "buyable",
+                    "likeable"
+                ]
+            }
+        },
+        {
+            "id": "zh-shi-001",
+            "hanzi": "是",
+            "pinyin": "shì",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "be (identity)"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我是学生。",
+                    "pinyin": "Wǒ shì xuésheng.",
+                    "translation": "I am a student."
+                }
+            ],
+            "usage": "Use 是 to identify someone or state their role.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "be (identity)"
+            }
+        },
+        {
+            "id": "zh-jiao-001",
+            "hanzi": "叫",
+            "pinyin": "jiào",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "be named"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我叫李明。",
+                    "pinyin": "Wǒ jiào Lǐ Míng.",
+                    "translation": "My name is Li Ming."
+                }
+            ],
+            "usage": "In introductions, put a name after 叫.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "be named"
+            }
+        },
+        {
+            "id": "zh-bu-001",
+            "hanzi": "不",
+            "pinyin": "bù",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "not"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我不喝咖啡。",
+                    "pinyin": "Wǒ bù hē kāfēi.",
+                    "translation": "I do not drink coffee."
+                }
+            ],
+            "usage": "Usually comes before the verb. Before a fourth tone it often sounds rising.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "not"
+            }
+        },
+        {
+            "id": "zh-ma-question-001",
+            "hanzi": "吗",
+            "pinyin": "ma",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "yes/no question particle"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你喝茶吗？",
+                    "pinyin": "Nǐ hē chá ma?",
+                    "translation": "Do you drink tea?"
+                }
+            ],
+            "usage": "Add unstressed 吗 at the end of a yes/no question.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "yes/no question particle"
+            }
+        },
+        {
+            "id": "zh-shenme-001",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "what"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你喝什么？",
+                    "pinyin": "Nǐ hē shénme?",
+                    "translation": "What do you drink?"
+                }
+            ],
+            "usage": "In these object questions, 什么 occupies the object slot.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "what"
+            }
+        },
+        {
+            "id": "zh-shei-001",
+            "hanzi": "谁",
+            "pinyin": "shéi",
+            "partOfSpeech": "function word",
+            "meanings": [
+                "who"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "谁看书？",
+                    "pinyin": "Shéi kàn shū?",
+                    "translation": "Who reads books?"
+                }
+            ],
+            "usage": "In these questions, 谁 fills the position of the person being asked about.",
+            "sentenceRole": {
+                "kind": "function",
+                "gloss": "who"
+            }
+        },
+        {
+            "id": "zh-laoshi-001",
+            "hanzi": "老师",
+            "pinyin": "lǎoshī",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "a teacher"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "她是老师。",
+                    "pinyin": "Tā shì lǎoshī.",
+                    "translation": "She is a teacher."
+                }
+            ],
+            "usage": "Use after 是 when identifying someone.",
+            "sentenceRole": {
+                "kind": "identity",
+                "gloss": "a teacher"
+            }
+        },
+        {
+            "id": "zh-xuesheng-001",
+            "hanzi": "学生",
+            "pinyin": "xuésheng",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "a student"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我是学生。",
+                    "pinyin": "Wǒ shì xuésheng.",
+                    "translation": "I am a student."
+                }
+            ],
+            "usage": "Use after 是 when identifying someone.",
+            "sentenceRole": {
+                "kind": "identity",
+                "gloss": "a student"
+            }
+        },
+        {
+            "id": "zh-yisheng-001",
+            "hanzi": "医生",
+            "pinyin": "yīshēng",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "a doctor"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他是医生。",
+                    "pinyin": "Tā shì yīshēng.",
+                    "translation": "He is a doctor."
+                }
+            ],
+            "usage": "Use after 是 when identifying someone.",
+            "sentenceRole": {
+                "kind": "identity",
+                "gloss": "a doctor"
+            }
+        },
+        {
+            "id": "zh-zhongguoren-001",
+            "hanzi": "中国人",
+            "pinyin": "Zhōngguó rén",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "Chinese"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他是中国人。",
+                    "pinyin": "Tā shì Zhōngguó rén.",
+                    "translation": "He is Chinese."
+                }
+            ],
+            "usage": "Use after 是 when identifying someone.",
+            "sentenceRole": {
+                "kind": "identity",
+                "gloss": "Chinese"
+            }
+        },
+        {
+            "id": "zh-meiguoren-001",
+            "hanzi": "美国人",
+            "pinyin": "Měiguó rén",
+            "partOfSpeech": "noun",
+            "meanings": [
+                "American"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "你是美国人。",
+                    "pinyin": "Nǐ shì Měiguó rén.",
+                    "translation": "You are American."
+                }
+            ],
+            "usage": "Use after 是 when identifying someone.",
+            "sentenceRole": {
+                "kind": "identity",
+                "gloss": "American"
+            }
+        },
+        {
+            "id": "zh-li-ming-001",
+            "hanzi": "李明",
+            "pinyin": "Lǐ Míng",
+            "partOfSpeech": "proper noun",
+            "meanings": [
+                "Li Ming"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "我叫李明。",
+                    "pinyin": "Wǒ jiào Lǐ Míng.",
+                    "translation": "My name is Li Ming."
+                }
+            ],
+            "usage": "Example personal name. The family name comes first.",
+            "sentenceRole": {
+                "kind": "name",
+                "gloss": "Li Ming"
+            }
+        },
+        {
+            "id": "zh-wang-li-001",
+            "hanzi": "王丽",
+            "pinyin": "Wáng Lì",
+            "partOfSpeech": "proper noun",
+            "meanings": [
+                "Wang Li"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "她叫王丽。",
+                    "pinyin": "Tā jiào Wáng Lì.",
+                    "translation": "Her name is Wang Li."
+                }
+            ],
+            "usage": "Example personal name. The family name comes first.",
+            "sentenceRole": {
+                "kind": "name",
+                "gloss": "Wang Li"
+            }
+        },
+        {
+            "id": "zh-zhang-wei-001",
+            "hanzi": "张伟",
+            "pinyin": "Zhāng Wěi",
+            "partOfSpeech": "proper noun",
+            "meanings": [
+                "Zhang Wei"
+            ],
+            "tags": [
+                "foundations"
+            ],
+            "examples": [
+                {
+                    "hanzi": "他叫张伟。",
+                    "pinyin": "Tā jiào Zhāng Wěi.",
+                    "translation": "His name is Zhang Wei."
+                }
+            ],
+            "usage": "Example personal name. The family name comes first.",
+            "sentenceRole": {
+                "kind": "name",
+                "gloss": "Zhang Wei"
+            }
+        }
+    ],
+    "grammar": [
+        {
+            "id": "grammar-desire-001",
+            "title": "Expressing a desire",
+            "pattern": "Subject + 想 + Verb + Object",
+            "explanation": "Place 想 before a verb to express wanting to perform an action.",
+            "vocabularyIds": [
+                "zh-xiang-001"
+            ]
+        },
+        {
+            "id": "grammar-preference-001",
+            "title": "Expressing a preference",
+            "pattern": "Subject + 喜欢 + Verb + Object",
+            "explanation": "Place 喜欢 before a verb phrase to express liking an activity.",
+            "vocabularyIds": [
+                "zh-xihuan-001"
+            ]
+        },
+        {
+            "id": "grammar-action-001",
+            "title": "Simple actions",
+            "pattern": "Subject + action verb + compatible object",
+            "explanation": "Start with who acts, then name the action and its object. A verb takes objects that fit its meaning. Mandarin verbs do not change shape when the subject changes.",
+            "vocabularyIds": []
+        },
+        {
+            "id": "grammar-pronouns-001",
+            "title": "Who is acting?",
+            "pattern": "Pronoun + action phrase",
+            "explanation": "Replace the subject without changing the action phrase. The suffix 们 marks a group in these pronouns.",
+            "vocabularyIds": []
+        },
+        {
+            "id": "grammar-like-noun-001",
+            "title": "Liking something",
+            "pattern": "Subject + 喜欢 + noun",
+            "explanation": "Use a noun when you like something. Use an activity after 喜欢 when you like doing something.",
+            "vocabularyIds": [
+                "zh-xihuan-001"
+            ]
+        },
+        {
+            "id": "grammar-identity-001",
+            "title": "Identifying somebody",
+            "pattern": "Subject + 是 + identity noun",
+            "explanation": "是 links a person to an identity or role. This predicate does not describe an action.",
+            "vocabularyIds": [
+                "zh-shi-001"
+            ]
+        },
+        {
+            "id": "grammar-name-001",
+            "title": "Giving a name",
+            "pattern": "Subject + 叫 + personal name",
+            "explanation": "After 叫 in an introduction, supply a personal name. Say a surname before a given name in these examples.",
+            "vocabularyIds": [
+                "zh-jiao-001"
+            ]
+        },
+        {
+            "id": "grammar-negative-001",
+            "title": "Negating a predicate",
+            "pattern": "Subject + 不 + predicate",
+            "explanation": "Put 不 directly before the verb, including 喜欢 or 是. Use these examples for preferences, identities and general actions; past non-occurrence needs a different pattern.",
+            "vocabularyIds": [
+                "zh-bu-001"
+            ]
+        },
+        {
+            "id": "grammar-polar-001",
+            "title": "Asking a yes/no question",
+            "pattern": "Statement + 吗",
+            "explanation": "Keep the statement order and add 吗. The particle marks the question.",
+            "vocabularyIds": [
+                "zh-ma-question-001"
+            ]
+        },
+        {
+            "id": "grammar-what-001",
+            "title": "Asking about an object",
+            "pattern": "Subject + verb + 什么",
+            "explanation": "Keep 什么 in the place where the answer noun would appear.",
+            "vocabularyIds": [
+                "zh-shenme-001"
+            ]
+        },
+        {
+            "id": "grammar-who-001",
+            "title": "Asking about a person",
+            "pattern": "谁 + verb phrase, or Subject + 是 + 谁",
+            "explanation": "Replace the person being asked about with 谁. It can stand before the action or in the identity slot.",
+            "vocabularyIds": [
+                "zh-shei-001"
+            ]
+        }
+    ],
+    "sentences": [
+        {
+            "id": "sentence-001-01",
+            "hanzi": "我想学习中文。",
+            "pinyin": "Wǒ xiǎng xuéxí Zhōngwén.",
+            "translation": "I want to study Chinese.",
+            "tokens": [
+                "我",
+                "想",
+                "学习",
+                "中文"
+            ],
+            "grammarId": "grammar-desire-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xiang-001",
+                "zh-xuexi-001",
+                "zh-zhongwen-001"
+            ]
+        },
+        {
+            "id": "sentence-001-02",
+            "hanzi": "我喜欢喝茶。",
+            "pinyin": "Wǒ xǐhuan hē chá.",
+            "translation": "I like drinking tea.",
+            "tokens": [
+                "我",
+                "喜欢",
+                "喝",
+                "茶"
+            ],
+            "grammarId": "grammar-preference-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xihuan-001",
+                "zh-he-001",
+                "zh-cha-001"
+            ]
+        },
+        {
+            "id": "sentence-001-03",
+            "hanzi": "我想喝茶。",
+            "pinyin": "Wǒ xiǎng hē chá.",
+            "translation": "I want to drink tea.",
+            "tokens": [
+                "我",
+                "想",
+                "喝",
+                "茶"
+            ],
+            "grammarId": "grammar-desire-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xiang-001",
+                "zh-he-001",
+                "zh-cha-001"
+            ]
+        },
+        {
+            "id": "sentence-foundations-actions-01",
+            "hanzi": "我喝茶。",
+            "pinyin": "Wǒ hē chá.",
+            "translation": "I drink tea.",
+            "tokens": [
+                "我",
+                "喝",
+                "茶"
+            ],
+            "grammarId": "grammar-action-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-he-001",
+                "zh-cha-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-actions-02",
+            "hanzi": "我吃面条。",
+            "pinyin": "Wǒ chī miàntiáo.",
+            "translation": "I eat noodles.",
+            "tokens": [
+                "我",
+                "吃",
+                "面条"
+            ],
+            "grammarId": "grammar-action-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-chi-001",
+                "zh-miantiao-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-actions-03",
+            "hanzi": "你看书。",
+            "pinyin": "Nǐ kàn shū.",
+            "translation": "You read books.",
+            "tokens": [
+                "你",
+                "看",
+                "书"
+            ],
+            "grammarId": "grammar-action-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-kan-001",
+                "zh-shu-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-actions-04",
+            "hanzi": "你喝水。",
+            "pinyin": "Nǐ hē shuǐ.",
+            "translation": "You drink water.",
+            "tokens": [
+                "你",
+                "喝",
+                "水"
+            ],
+            "grammarId": "grammar-action-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-he-001",
+                "zh-shui-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-people-01",
+            "hanzi": "她看电影。",
+            "pinyin": "Tā kàn diànyǐng.",
+            "translation": "She watches films.",
+            "tokens": [
+                "她",
+                "看",
+                "电影"
+            ],
+            "grammarId": "grammar-pronouns-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-kan-001",
+                "zh-dianying-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-people-02",
+            "hanzi": "他听音乐。",
+            "pinyin": "Tā tīng yīnyuè.",
+            "translation": "He listens to music.",
+            "tokens": [
+                "他",
+                "听",
+                "音乐"
+            ],
+            "grammarId": "grammar-pronouns-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-ting-001",
+                "zh-yinyue-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-people-03",
+            "hanzi": "我们吃饭。",
+            "pinyin": "Wǒmen chī fàn.",
+            "translation": "We have meals.",
+            "tokens": [
+                "我们",
+                "吃",
+                "饭"
+            ],
+            "grammarId": "grammar-pronouns-001",
+            "vocabularyIds": [
+                "zh-women-001",
+                "zh-chi-001",
+                "zh-fan-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-people-04",
+            "hanzi": "他们学习中文。",
+            "pinyin": "Tāmen xuéxí Zhōngwén.",
+            "translation": "They study Chinese.",
+            "tokens": [
+                "他们",
+                "学习",
+                "中文"
+            ],
+            "grammarId": "grammar-pronouns-001",
+            "vocabularyIds": [
+                "zh-tamen-001",
+                "zh-xuexi-001",
+                "zh-zhongwen-001"
+            ],
+            "acceptedAnswers": [
+                "他们学中文。"
+            ]
+        },
+        {
+            "id": "sentence-foundations-people-05",
+            "hanzi": "你说英语。",
+            "pinyin": "Nǐ shuō Yīngyǔ.",
+            "translation": "You speak English.",
+            "tokens": [
+                "你",
+                "说",
+                "英语"
+            ],
+            "grammarId": "grammar-pronouns-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-shuo-001",
+                "zh-yingyu-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-likes-05",
+            "hanzi": "我买苹果。",
+            "pinyin": "Wǒ mǎi píngguǒ.",
+            "translation": "I buy apples.",
+            "tokens": [
+                "我",
+                "买",
+                "苹果"
+            ],
+            "grammarId": "grammar-action-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-mai-001",
+                "zh-pingguo-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-likes-06",
+            "hanzi": "她喜欢牛奶。",
+            "pinyin": "Tā xǐhuan niúnǎi.",
+            "translation": "She likes milk.",
+            "tokens": [
+                "她",
+                "喜欢",
+                "牛奶"
+            ],
+            "grammarId": "grammar-like-noun-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-xihuan-001",
+                "zh-niunai-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-likes-01",
+            "hanzi": "我喜欢绿茶。",
+            "pinyin": "Wǒ xǐhuan lǜchá.",
+            "translation": "I like green tea.",
+            "tokens": [
+                "我",
+                "喜欢",
+                "绿茶"
+            ],
+            "grammarId": "grammar-like-noun-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xihuan-001",
+                "zh-lvcha-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-likes-02",
+            "hanzi": "他喜欢果汁。",
+            "pinyin": "Tā xǐhuan guǒzhī.",
+            "translation": "He likes fruit juice.",
+            "tokens": [
+                "他",
+                "喜欢",
+                "果汁"
+            ],
+            "grammarId": "grammar-like-noun-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-xihuan-001",
+                "zh-guozhi-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-likes-03",
+            "hanzi": "我喜欢喝绿茶。",
+            "pinyin": "Wǒ xǐhuan hē lǜchá.",
+            "translation": "I like drinking green tea.",
+            "tokens": [
+                "我",
+                "喜欢",
+                "喝",
+                "绿茶"
+            ],
+            "grammarId": "grammar-preference-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xihuan-001",
+                "zh-he-001",
+                "zh-lvcha-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-identity-01",
+            "hanzi": "我是学生。",
+            "pinyin": "Wǒ shì xuésheng.",
+            "translation": "I am a student.",
+            "tokens": [
+                "我",
+                "是",
+                "学生"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-shi-001",
+                "zh-xuesheng-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-identity-02",
+            "hanzi": "他是医生。",
+            "pinyin": "Tā shì yīshēng.",
+            "translation": "He is a doctor.",
+            "tokens": [
+                "他",
+                "是",
+                "医生"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-shi-001",
+                "zh-yisheng-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-identity-03",
+            "hanzi": "她是老师。",
+            "pinyin": "Tā shì lǎoshī.",
+            "translation": "She is a teacher.",
+            "tokens": [
+                "她",
+                "是",
+                "老师"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-shi-001",
+                "zh-laoshi-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-identity-04",
+            "hanzi": "你是美国人。",
+            "pinyin": "Nǐ shì Měiguó rén.",
+            "translation": "You are American.",
+            "tokens": [
+                "你",
+                "是",
+                "美国人"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-shi-001",
+                "zh-meiguoren-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-names-01",
+            "hanzi": "我叫李明。",
+            "pinyin": "Wǒ jiào Lǐ Míng.",
+            "translation": "My name is Li Ming.",
+            "tokens": [
+                "我",
+                "叫",
+                "李明"
+            ],
+            "grammarId": "grammar-name-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-jiao-001",
+                "zh-li-ming-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-names-02",
+            "hanzi": "她叫王丽。",
+            "pinyin": "Tā jiào Wáng Lì.",
+            "translation": "Her name is Wang Li.",
+            "tokens": [
+                "她",
+                "叫",
+                "王丽"
+            ],
+            "grammarId": "grammar-name-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-jiao-001",
+                "zh-wang-li-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-names-03",
+            "hanzi": "他叫张伟。",
+            "pinyin": "Tā jiào Zhāng Wěi.",
+            "translation": "His name is Zhang Wei.",
+            "tokens": [
+                "他",
+                "叫",
+                "张伟"
+            ],
+            "grammarId": "grammar-name-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-jiao-001",
+                "zh-zhang-wei-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-negative-01",
+            "hanzi": "我不喝咖啡。",
+            "pinyin": "Wǒ bù hē kāfēi.",
+            "translation": "I do not drink coffee.",
+            "tokens": [
+                "我",
+                "不",
+                "喝",
+                "咖啡"
+            ],
+            "grammarId": "grammar-negative-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-bu-001",
+                "zh-he-001",
+                "zh-kafei-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-negative-02",
+            "hanzi": "他不喜欢茶。",
+            "pinyin": "Tā bù xǐhuan chá.",
+            "translation": "He does not like tea.",
+            "tokens": [
+                "他",
+                "不",
+                "喜欢",
+                "茶"
+            ],
+            "grammarId": "grammar-negative-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-bu-001",
+                "zh-xihuan-001",
+                "zh-cha-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-negative-03",
+            "hanzi": "她不是学生。",
+            "pinyin": "Tā bù shì xuésheng.",
+            "translation": "She is not a student.",
+            "tokens": [
+                "她",
+                "不",
+                "是",
+                "学生"
+            ],
+            "grammarId": "grammar-negative-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-bu-001",
+                "zh-shi-001",
+                "zh-xuesheng-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-polar-01",
+            "hanzi": "你喝茶吗？",
+            "pinyin": "Nǐ hē chá ma?",
+            "translation": "Do you drink tea?",
+            "tokens": [
+                "你",
+                "喝",
+                "茶",
+                "吗"
+            ],
+            "grammarId": "grammar-polar-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-he-001",
+                "zh-cha-001",
+                "zh-ma-question-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-polar-02",
+            "hanzi": "你喜欢咖啡吗？",
+            "pinyin": "Nǐ xǐhuan kāfēi ma?",
+            "translation": "Do you like coffee?",
+            "tokens": [
+                "你",
+                "喜欢",
+                "咖啡",
+                "吗"
+            ],
+            "grammarId": "grammar-polar-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-xihuan-001",
+                "zh-kafei-001",
+                "zh-ma-question-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-polar-03",
+            "hanzi": "她是老师吗？",
+            "pinyin": "Tā shì lǎoshī ma?",
+            "translation": "Is she a teacher?",
+            "tokens": [
+                "她",
+                "是",
+                "老师",
+                "吗"
+            ],
+            "grammarId": "grammar-polar-001",
+            "vocabularyIds": [
+                "zh-ta-she-001",
+                "zh-shi-001",
+                "zh-laoshi-001",
+                "zh-ma-question-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-questions-01",
+            "hanzi": "你喝什么？",
+            "pinyin": "Nǐ hē shénme?",
+            "translation": "What do you drink?",
+            "tokens": [
+                "你",
+                "喝",
+                "什么"
+            ],
+            "grammarId": "grammar-what-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-he-001",
+                "zh-shenme-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-questions-02",
+            "hanzi": "谁看书？",
+            "pinyin": "Shéi kàn shū?",
+            "translation": "Who reads books?",
+            "tokens": [
+                "谁",
+                "看",
+                "书"
+            ],
+            "grammarId": "grammar-who-001",
+            "vocabularyIds": [
+                "zh-shei-001",
+                "zh-kan-001",
+                "zh-shu-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-questions-03",
+            "hanzi": "你是谁？",
+            "pinyin": "Nǐ shì shéi?",
+            "translation": "Who are you?",
+            "tokens": [
+                "你",
+                "是",
+                "谁"
+            ],
+            "grammarId": "grammar-who-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-shi-001",
+                "zh-shei-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-review-01",
+            "hanzi": "你是谁？",
+            "pinyin": "Nǐ shì shéi?",
+            "translation": "Who are you?",
+            "tokens": [
+                "你",
+                "是",
+                "谁"
+            ],
+            "grammarId": "grammar-who-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-shi-001",
+                "zh-shei-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-review-02",
+            "hanzi": "我是学生。",
+            "pinyin": "Wǒ shì xuésheng.",
+            "translation": "I am a student.",
+            "tokens": [
+                "我",
+                "是",
+                "学生"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-shi-001",
+                "zh-xuesheng-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-review-03",
+            "hanzi": "你喜欢果汁吗？",
+            "pinyin": "Nǐ xǐhuan guǒzhī ma?",
+            "translation": "Do you like fruit juice?",
+            "tokens": [
+                "你",
+                "喜欢",
+                "果汁",
+                "吗"
+            ],
+            "grammarId": "grammar-polar-001",
+            "vocabularyIds": [
+                "zh-ni-001",
+                "zh-xihuan-001",
+                "zh-guozhi-001",
+                "zh-ma-question-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-review-04",
+            "hanzi": "我不喜欢果汁。",
+            "pinyin": "Wǒ bù xǐhuan guǒzhī.",
+            "translation": "I do not like fruit juice.",
+            "tokens": [
+                "我",
+                "不",
+                "喜欢",
+                "果汁"
+            ],
+            "grammarId": "grammar-negative-001",
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-bu-001",
+                "zh-xihuan-001",
+                "zh-guozhi-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-review-05",
+            "hanzi": "他是中国人。",
+            "pinyin": "Tā shì Zhōngguó rén.",
+            "translation": "He is Chinese.",
+            "tokens": [
+                "他",
+                "是",
+                "中国人"
+            ],
+            "grammarId": "grammar-identity-001",
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-shi-001",
+                "zh-zhongguoren-001"
+            ],
+            "acceptedAnswers": []
+        },
+        {
+            "id": "sentence-foundations-names-04",
+            "tokens": [
+                "我们",
+                "写",
+                "汉字"
+            ],
+            "translation": "We write Chinese characters.",
+            "hanzi": "我们写汉字。",
+            "pinyin": "Wǒmen xiě Hànzì.",
+            "vocabularyIds": [
+                "zh-women-001",
+                "zh-xie-001",
+                "zh-hanzi-001"
+            ],
+            "acceptedAnswers": [],
+            "grammarId": "grammar-action-001"
+        },
+        {
+            "id": "sentence-foundations-likes-04",
+            "tokens": [
+                "他们",
+                "打",
+                "篮球"
+            ],
+            "translation": "They play basketball.",
+            "hanzi": "他们打篮球。",
+            "pinyin": "Tāmen dǎ lánqiú.",
+            "vocabularyIds": [
+                "zh-tamen-001",
+                "zh-da-001",
+                "zh-lanqiu-001"
+            ],
+            "acceptedAnswers": [],
+            "grammarId": "grammar-action-001"
+        }
+    ],
+    "lessons": [
+        {
+            "id": "lesson-foundations-actions",
+            "title": "Talk about everyday actions",
+            "hanzi": "日常动作",
+            "description": "Say what you eat, drink, read or study.",
+            "objectives": [
+                "Say what you eat, drink, read or study."
+            ],
+            "order": 1,
+            "prerequisiteLessonIds": [],
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-ni-001",
+                "zh-he-001",
+                "zh-cha-001",
+                "zh-shui-001",
+                "zh-chi-001",
+                "zh-miantiao-001",
+                "zh-kan-001",
+                "zh-shu-001"
+            ],
+            "grammarIds": [
+                "grammar-action-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-actions-01",
+                "sentence-foundations-actions-02",
+                "sentence-foundations-actions-03",
+                "sentence-foundations-actions-04"
+            ],
+            "pronunciationTip": "In 看 kàn, listen for the fall after the syllable begins.",
+            "priorPrompt": null,
+            "priorAnswer": null
+        },
+        {
+            "id": "lesson-foundations-people",
+            "title": "Say who does it",
+            "hanzi": "谁做什么",
+            "description": "Change who does the action and reuse the same verb.",
+            "objectives": [
+                "Change who does the action and reuse the same verb."
+            ],
+            "order": 2,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-actions"
+            ],
+            "vocabularyIds": [
+                "zh-ta-he-001",
+                "zh-ta-she-001",
+                "zh-women-001",
+                "zh-tamen-001",
+                "zh-ting-001",
+                "zh-yinyue-001",
+                "zh-shuo-001",
+                "zh-yingyu-001",
+                "zh-dianying-001",
+                "zh-xuexi-001",
+                "zh-zhongwen-001",
+                "zh-xue-001",
+                "zh-fan-001"
+            ],
+            "grammarIds": [
+                "grammar-pronouns-001",
+                "grammar-action-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-people-01",
+                "sentence-foundations-people-02",
+                "sentence-foundations-people-03",
+                "sentence-foundations-people-04",
+                "sentence-foundations-people-05"
+            ],
+            "pronunciationTip": "他 and 她 share tā. 们 is light in 我们 and 他们.",
+            "priorPrompt": "How would you say ‘I drink tea’?",
+            "priorAnswer": "我喝茶。"
+        },
+        {
+            "id": "lesson-001",
+            "title": "Wants and Preferences",
+            "hanzi": "愿望与喜好",
+            "description": "Express what you want to do and what you like doing.",
+            "objectives": [
+                "Express what you want to do and what you like doing."
+            ],
+            "order": 3,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-people"
+            ],
+            "vocabularyIds": [
+                "zh-wo-001",
+                "zh-xiang-001",
+                "zh-xihuan-001",
+                "zh-xuexi-001",
+                "zh-zhongwen-001",
+                "zh-he-001",
+                "zh-cha-001"
+            ],
+            "grammarIds": [
+                "grammar-desire-001",
+                "grammar-preference-001"
+            ],
+            "sentenceIds": [
+                "sentence-001-01",
+                "sentence-001-02",
+                "sentence-001-03"
+            ],
+            "pronunciationTip": "In 想喝, 想 typically stays low before high-level 喝.",
+            "priorPrompt": "Say ‘You read books.’",
+            "priorAnswer": "你看书。"
+        },
+        {
+            "id": "lesson-foundations-likes",
+            "title": "Say what you like",
+            "hanzi": "说喜好",
+            "description": "Use 喜欢 with a thing or with an activity.",
+            "objectives": [
+                "Use 喜欢 with a thing or with an activity."
+            ],
+            "order": 4,
+            "prerequisiteLessonIds": [
+                "lesson-001"
+            ],
+            "vocabularyIds": [
+                "zh-lvcha-001",
+                "zh-guozhi-001",
+                "zh-da-001",
+                "zh-lanqiu-001",
+                "zh-mai-001",
+                "zh-pingguo-001",
+                "zh-niunai-001",
+                "zh-kafei-001"
+            ],
+            "grammarIds": [
+                "grammar-like-noun-001",
+                "grammar-preference-001",
+                "grammar-action-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-likes-01",
+                "sentence-foundations-likes-02",
+                "sentence-foundations-likes-03",
+                "sentence-foundations-likes-04",
+                "sentence-foundations-likes-05",
+                "sentence-foundations-likes-06"
+            ],
+            "pronunciationTip": "In this reading of 喜欢 the second syllable is light.",
+            "priorPrompt": "Say ‘I want to buy apples.’",
+            "priorAnswer": "我想买苹果。"
+        },
+        {
+            "id": "lesson-foundations-identity",
+            "title": "Say who someone is",
+            "hanzi": "身份",
+            "description": "Identify people using 是 and a role or identity.",
+            "objectives": [
+                "Identify people using 是 and a role or identity."
+            ],
+            "order": 5,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-likes"
+            ],
+            "vocabularyIds": [
+                "zh-shi-001",
+                "zh-laoshi-001",
+                "zh-xuesheng-001",
+                "zh-yisheng-001",
+                "zh-zhongguoren-001",
+                "zh-meiguoren-001"
+            ],
+            "grammarIds": [
+                "grammar-identity-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-identity-01",
+                "sentence-foundations-identity-02",
+                "sentence-foundations-identity-03",
+                "sentence-foundations-identity-04"
+            ],
+            "pronunciationTip": "是 shì begins with a retroflex initial and has a falling tone.",
+            "priorPrompt": "Say ‘I like green tea.’",
+            "priorAnswer": "我喜欢绿茶。"
+        },
+        {
+            "id": "lesson-foundations-names",
+            "title": "Introduce yourself",
+            "hanzi": "介绍名字",
+            "description": "Give your name and introduce someone else.",
+            "objectives": [
+                "Give your name and introduce someone else."
+            ],
+            "order": 6,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-identity"
+            ],
+            "vocabularyIds": [
+                "zh-jiao-001",
+                "zh-li-ming-001",
+                "zh-wang-li-001",
+                "zh-zhang-wei-001",
+                "zh-xie-001",
+                "zh-hanzi-001"
+            ],
+            "grammarIds": [
+                "grammar-name-001",
+                "grammar-action-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-names-01",
+                "sentence-foundations-names-02",
+                "sentence-foundations-names-03",
+                "sentence-foundations-names-04"
+            ],
+            "pronunciationTip": "Listen to the rise in 王 Wáng and the fall in 丽 Lì.",
+            "priorPrompt": "Say ‘I am a student.’",
+            "priorAnswer": "我是学生。"
+        },
+        {
+            "id": "lesson-foundations-negative",
+            "title": "Say what is not true",
+            "hanzi": "否定",
+            "description": "Negate an action, preference or identity using 不.",
+            "objectives": [
+                "Negate an action, preference or identity using 不."
+            ],
+            "order": 7,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-names"
+            ],
+            "vocabularyIds": [
+                "zh-bu-001"
+            ],
+            "grammarIds": [
+                "grammar-negative-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-negative-01",
+                "sentence-foundations-negative-02",
+                "sentence-foundations-negative-03"
+            ],
+            "pronunciationTip": "不 usually stays fourth before 喝 and can rise before 是.",
+            "priorPrompt": "Say ‘She is a teacher.’",
+            "priorAnswer": "她是老师。"
+        },
+        {
+            "id": "lesson-foundations-polar",
+            "title": "Ask yes/no questions",
+            "hanzi": "是非问句",
+            "description": "Turn a statement into a yes/no question with 吗.",
+            "objectives": [
+                "Turn a statement into a yes/no question with 吗."
+            ],
+            "order": 8,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-negative"
+            ],
+            "vocabularyIds": [
+                "zh-ma-question-001"
+            ],
+            "grammarIds": [
+                "grammar-polar-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-polar-01",
+                "sentence-foundations-polar-02",
+                "sentence-foundations-polar-03"
+            ],
+            "pronunciationTip": "吗 is light. Listen for the boundary before the final particle.",
+            "priorPrompt": "Say ‘I do not drink coffee.’",
+            "priorAnswer": "我不喝咖啡。"
+        },
+        {
+            "id": "lesson-foundations-questions",
+            "title": "Ask what and who",
+            "hanzi": "疑问词",
+            "description": "Ask about the missing object or person, with the question word in its answer slot.",
+            "objectives": [
+                "Ask about the missing object or person, with the question word in its answer slot."
+            ],
+            "order": 9,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-polar"
+            ],
+            "vocabularyIds": [
+                "zh-shenme-001",
+                "zh-shei-001"
+            ],
+            "grammarIds": [
+                "grammar-what-001",
+                "grammar-who-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-questions-01",
+                "sentence-foundations-questions-02",
+                "sentence-foundations-questions-03"
+            ],
+            "pronunciationTip": "The second syllable of 什么 is neutral in this reading.",
+            "priorPrompt": "Ask ‘Do you drink tea?’",
+            "priorAnswer": "你喝茶吗？"
+        },
+        {
+            "id": "lesson-foundations-review",
+            "title": "Bring the conversation together",
+            "hanzi": "会话复习",
+            "description": "Combine introductions, preferences and questions in a short exchange.",
+            "objectives": [
+                "Combine introductions, preferences and questions in a short exchange."
+            ],
+            "order": 10,
+            "prerequisiteLessonIds": [
+                "lesson-foundations-questions"
+            ],
+            "vocabularyIds": [],
+            "grammarIds": [
+                "grammar-identity-001",
+                "grammar-like-noun-001",
+                "grammar-negative-001",
+                "grammar-polar-001",
+                "grammar-who-001"
+            ],
+            "sentenceIds": [
+                "sentence-foundations-review-01",
+                "sentence-foundations-review-02",
+                "sentence-foundations-review-03",
+                "sentence-foundations-review-04",
+                "sentence-foundations-review-05"
+            ],
+            "pronunciationTip": "Listen for the high first syllable of 中国 and the rising second syllable.",
+            "priorPrompt": "Ask ‘What do you drink?’",
+            "priorAnswer": "你喝什么？"
+        }
+    ]
+}
