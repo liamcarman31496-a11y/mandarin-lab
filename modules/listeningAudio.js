@@ -12,12 +12,12 @@ export function createListeningPlayer({
         cancelRecording?.();
     }
 
-    async function play(source, speed = "normal") {
+    async function play(source, speed = "normal", onConfiguration) {
         stop();
         const request = generation;
         try {
             if (source.kind === "tts") {
-                const completed = await speak(source.text, { voiceName: source.voiceName, rate: speed === "slow" ? 0.55 : 0.75 });
+                const completed = await speak(source.text, { voiceName: source.voiceName, rate: speed === "slow" ? 0.55 : 0.75, pitch: 1, onConfiguration });
                 if (completed === false) return false;
             } else if (source.kind === "recorded") {
                 const audio = makeAudio(source.url);

@@ -1,11 +1,11 @@
 {
-  "version": "0.32.0",
-  "id": "48675e1c9e4a2290ed2aac54",
+  "version": "0.34.0",
+  "id": "72e740f4e131969fb1bf12d1",
   "assets": [
     {
       "path": "app.js",
-      "bytes": 27902,
-      "sha256": "de7b10c5f294e6a0c37caa30850ffaa8b48d0aefc5dd25a933869aa1103c1588"
+      "bytes": 31008,
+      "sha256": "0f68084b3e8221ad87c09dacabf5a6856b6be3cba538a6c57bce722b1c78f282"
     },
     {
       "path": "assets/icons/apple-touch-icon.png",
@@ -55,7 +55,7 @@
     {
       "path": "modules/appVersion.js",
       "bytes": 37,
-      "sha256": "471272b5b036a201dca24e5e131d290ceff6176e8c9930de197c8ac584c5b32a"
+      "sha256": "e6e727a95ef75e823fa70e266b5280c7fc0a09d18e2fa6f2456c9d59d3f1bc70"
     },
     {
       "path": "modules/articulation/anatomy.js",
@@ -79,13 +79,23 @@
     },
     {
       "path": "modules/audio.js",
-      "bytes": 2899,
-      "sha256": "ce79b10741300ce0fb3281790c69dfe362b584a7f57b3efc2bf4eacdc604815b"
+      "bytes": 3003,
+      "sha256": "94def9ae9c8313c937363f3971d98495b0362af55260bea4914a44dfa441a3cb"
+    },
+    {
+      "path": "modules/audioPreferences.js",
+      "bytes": 3054,
+      "sha256": "43877ce29c7561e51a5ff73d12ddc42401d6cfbb07e95e1c95e700eb60d834d9"
+    },
+    {
+      "path": "modules/audioPreferencesView.js",
+      "bytes": 6516,
+      "sha256": "1e00c0dd3359cf68616dcf564179a622280bf646acc05fe628ee7f0001079c80"
     },
     {
       "path": "modules/backupView.js",
-      "bytes": 8104,
-      "sha256": "377fb923a554abd1b23b1b108c7ad3b14c805fe5ea051c6627e3e63013afc291"
+      "bytes": 8148,
+      "sha256": "4fa4c4697b167964822888d24e9014c49921498375869d34a3e2ae3b31e7deb1"
     },
     {
       "path": "modules/competencies.js",
@@ -119,8 +129,8 @@
     },
     {
       "path": "modules/curriculumPlan.js",
-      "bytes": 11732,
-      "sha256": "0e26f05f9fec51ca5b62ba788af761068c23970afedcbb3abc79b13cfb33f4f0"
+      "bytes": 11867,
+      "sha256": "2bca52cbefd8b22d878fbe975561d527b013cebfcd0b1dafc1f4478b6b83b041"
     },
     {
       "path": "modules/curriculumStudyView.js",
@@ -129,13 +139,13 @@
     },
     {
       "path": "modules/dailyStudyView.js",
-      "bytes": 2807,
-      "sha256": "fd17e42feab49076ca6b7d3cf5a61cb6c0c99c34ff5eb99f6addf6657b140412"
+      "bytes": 3007,
+      "sha256": "93474950d2e21ba64573e76d66920a9a9e7f73221baa37e7ebaa74853a604917"
     },
     {
       "path": "modules/database.js",
-      "bytes": 4270,
-      "sha256": "0b8f8f584b3c5d9eb3e45f8356cb504111079e92da69b3d41be5ceb897f1252a"
+      "bytes": 4279,
+      "sha256": "150026fd64957f08f2a799bfb0bac9793b2412aee3f8e80745e26e8e51226acf"
     },
     {
       "path": "modules/evidence.js",
@@ -199,8 +209,8 @@
     },
     {
       "path": "modules/learningBackup.js",
-      "bytes": 12175,
-      "sha256": "6ba1d4d4ada3ef92ea4597eff503cb43cb8d69a7a97d3ffa7734e04f0c8da4d7"
+      "bytes": 13359,
+      "sha256": "b48639c9889ce50faa08041afa8fda2aa9245d7e6bb7d02ed43047c3c49c5878"
     },
     {
       "path": "modules/lessonStages.js",
@@ -224,8 +234,8 @@
     },
     {
       "path": "modules/listeningAudio.js",
-      "bytes": 2078,
-      "sha256": "e4f1950937293b1e5c4e9c3cfc4e94c78f58e06a865d79079df854e2b19f3949"
+      "bytes": 2122,
+      "sha256": "e8e0a5b29de61f01b44198336221c8b15374eb862f851c35fe06046da96ab799"
     },
     {
       "path": "modules/listeningData.js",
@@ -234,13 +244,13 @@
     },
     {
       "path": "modules/listeningEngine.js",
-      "bytes": 9110,
-      "sha256": "1aafe1afb85ca0d9ef66bcb2459da8cf845720d0525a5a01cc87ce78cb63d712"
+      "bytes": 9644,
+      "sha256": "790f55e6ca62e54fad281e7bddb53b3e483841f9131abaa699a833d6ace0b5f1"
     },
     {
       "path": "modules/listeningView.js",
-      "bytes": 16813,
-      "sha256": "f93d4340cfb3cb3580f20f637d12b1bb79a52c8ee8f7d4977007608514314fc3"
+      "bytes": 16964,
+      "sha256": "dc3f86bce82ecff5f13ba94e8a8b3dc4c8379848836a4456556ae1a9aa2af55b"
     },
     {
       "path": "modules/nasalContrastData.js",
@@ -323,9 +333,24 @@
       "sha256": "a24cd84b32ca01b87a22e0c855cd870d1bc94dff95962ec5dcb274d6f5faa805"
     },
     {
+      "path": "modules/studyPace.js",
+      "bytes": 3612,
+      "sha256": "225b4f6be884bc64d0d49fd5d51c37b924fda85d4e58ba7e97bb16ed15231978"
+    },
+    {
+      "path": "modules/studyPaceView.js",
+      "bytes": 6278,
+      "sha256": "516f4d40dcb6651290ae17d7e4bc84a4e123b1ddf5a0a070b70ccd59d002d885"
+    },
+    {
       "path": "modules/studySettings.js",
-      "bytes": 848,
-      "sha256": "2a54d3621e558ce3fc3e69fabca58975e15ae544441c459b87357acdc0622733"
+      "bytes": 875,
+      "sha256": "057bfa58aaf1b2a790609276cb198c64ca486640dc6acbd90a21c92d1b86f17d"
+    },
+    {
+      "path": "modules/studyTime.js",
+      "bytes": 5956,
+      "sha256": "1188eeece372f49ed9159c2f459450ea042b73d33ef01dbf3f8129fe7b6bf9da"
     },
     {
       "path": "modules/syllableCompatibility.js",
@@ -349,13 +374,13 @@
     },
     {
       "path": "modules/toneDiagnostics.js",
-      "bytes": 10453,
-      "sha256": "6439c5eee9a0edd89d71f627f34c88b48db89d02dae5346312ba4c548b650f10"
+      "bytes": 11609,
+      "sha256": "4dacffea6905db4aee3c006c22bc0b488a5d8e126beef8d6d59b01a3e7b81d40"
     },
     {
       "path": "modules/toneDiagnosticsView.js",
-      "bytes": 3809,
-      "sha256": "4bc1a328667963b5c9528723eee3d033525ae1585dae5300ecc1466328ee221a"
+      "bytes": 4449,
+      "sha256": "b05467b5a9b0b591e86dc8213f6ece6ce9cd8903333d891f804aa5c52bb2452a"
     },
     {
       "path": "modules/toneReferenceData.js",
@@ -389,8 +414,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 58393,
-      "sha256": "4f8cce23cbc92293f528a11720384dbb3773cdae19caf084df3709a6f8427af6"
+      "bytes": 59772,
+      "sha256": "8f4cc8ad76b271b25188205b24f0e9e1711844bcca05ef3d34089bc329ee669c"
     },
     {
       "path": "vendor/fsrs.js",
@@ -408,5 +433,5 @@
       "sha256": "8b83a73dd2894ff553d6de6113064b3ad9dfad3f839837b61f3b183881131d01"
     }
   ],
-  "precacheBytes": 1216112
+  "precacheBytes": 1250241
 }

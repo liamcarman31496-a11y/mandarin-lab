@@ -1,3 +1,4 @@
+import { escapeHTML } from "./lessonStages.js";
 import { TONE_STAGES } from "./toneTraining.js";
 
 const fraction = item => `${item.correct}/${item.count}`;
@@ -16,8 +17,15 @@ function matrix(rows, position) {
 
 function entries(groups) {
     return `<dl class="tone-diagnostic-counts">${groups.map(([label, count]) =>
-        `<div><dt>${label}</dt><dd>${typeof count === "string" ? count : fraction(count)}</dd></div>`
+        `<div><dt>${escapeHTML(label)}</dt><dd>${typeof count === "string" ? count : fraction(count)}</dd></div>`
     ).join("")}</dl>`;
+}
+
+function profileLabel(profile) {
+    if (!profile) return "Voice or settings unrecorded";
+    if (profile === "mixed") return "Mixed playback configurations";
+    const [name, language, , rate, pitch] = JSON.parse(profile);
+    return `${name} (${language}) · rate ${rate}, pitch ${pitch}`;
 }
 
 export function renderToneDiagnostics(data) {
@@ -40,7 +48,10 @@ export function renderToneDiagnostics(data) {
                 ["Speed unknown", data.speed.unknown], ["No replay", data.replay.none],
                 ["One or more replays", data.replay.withReplay], ["Replay history unknown", data.replay.unknown],
                 ["Completed replays before first answers", String(data.replay.total)], ["Hints requested", `${data.hints}/${firstCount}`]
-            ])}</details>
+            ])}
+            <h4>Voice and settings</h4>
+            <p class="muted">Overall counts include every playback profile. Recommendations use comparable recent playback where available.</p>
+            ${entries([...data.profiles].map(([profile, value]) => [profileLabel(profile), value]))}</details>
         <details><summary>Tones and neighboring contexts</summary>
             <p class="muted">Context rates use the lexical tone on the other syllable of each word. Phrase-level listening needs a separate stimulus set.</p>
             ${entries(data.toneAccuracy.map((value, index) => [`Tone ${index + 1} in words`, value]))}

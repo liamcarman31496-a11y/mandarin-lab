@@ -3452,3 +3452,75 @@ html.is-standalone {
         max-height: min(58dvh, 34rem);
     }
 }
+
+.pace-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.pace-card progress {
+    display: block;
+    width: 100%;
+    accent-color: var(--jade, #287564);
+}
+.pace-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    gap: .2rem;
+}
+.pace-chart li {
+    display: grid;
+    gap: .2rem;
+    justify-items: center;
+    font-size: .75rem;
+}
+.pace-track {
+    display: flex;
+    align-items: end;
+    height: 4rem;
+    width: min(100%, 1.75rem);
+    background: #e3ebe5;
+    border-radius: .25rem;
+    overflow: hidden;
+}
+.pace-track > span {
+    width: 100%;
+    background: var(--jade, #287564);
+}
+.settings-page [data-audio-voice],
+.settings-page input[type="range"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: .4rem 0 .8rem;
+    font: inherit;
+}
+.settings-page {
+    overflow-wrap: anywhere;
+}
+.pace-goals {
+    display: grid;
+    justify-items: start;
+    gap: .75rem;
+}
+.pace-goals fieldset {
+    min-inline-size: 0;
+    max-width: 100%;
+}
+.pace-goals input[type="number"] {
+    display: block;
+    min-height: 2.5rem;
+    width: 7rem;
+    max-width: 100%;
+    font: inherit;
+}
+.pace-goals fieldset label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}

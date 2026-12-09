@@ -2,6 +2,8 @@
    MANDARIN LAB — AUDIO ENGINE
    ======================================== */
 
+import { chooseVoice, getAudioPreferences, voiceIdentity, voiceRegion } from "./audioPreferences.js";
+
 export function audioSupported() {
     return (
         "speechSynthesis" in window &&
@@ -18,36 +20,13 @@ export function getMandarinVoices() {
     return window.speechSynthesis
         .getVoices()
         .filter(voice =>
-            /^zh(?:-|_|$)/i.test(voice.lang)
+            voiceRegion(voice.lang)
         );
 }
 
 
 export function getPreferredVoice(voiceName = null) {
-    const voices = getMandarinVoices().filter(
-        voice => /^(zh-CN|zh-Hans(?:-CN)?)$/i.test(voice.lang)
-    );
-
-    const available = voices.filter(
-        voice => navigator.onLine || voice.localService
-    );
-
-    return (
-        available.find(voice =>
-            voice.name === voiceName
-        ) ||
-        available.find(voice =>
-            voice.name.includes("Google")
-        ) ||
-        available.find(voice =>
-            voice.name === "Tingting"
-        ) ||
-        available.find(voice =>
-            voice.localService
-        ) ||
-        available[0] ||
-        null
-    );
+    return chooseVoice(getMandarinVoices(), getAudioPreferences().voice, navigator.onLine, voiceName).voice;
 }
 
 
@@ -74,11 +53,16 @@ export function speakMandarin(text, options = {}) {
         );
     }
 
-    const voice = getPreferredVoice(options.voiceName);
+    const preference = options.preferences ?? getAudioPreferences();
+    const { voice, fallback } = chooseVoice(getMandarinVoices(), preference.voice, navigator.onLine, options.voiceName);
+    const configuration = voice && {
+        ...voiceIdentity(voice), localService: typeof voice.localService === "boolean" ? voice.localService : null,
+        rate: options.rate ?? preference.rate, pitch: options.pitch ?? preference.pitch, fallback
+    };
 
     if (!voice) {
         return Promise.reject(
-            new Error("No mainland Mandarin voice available.")
+            new Error("No Mandarin voice is available. Try again after your device loads its voices.")
         );
     }
 
@@ -87,10 +71,10 @@ export function speakMandarin(text, options = {}) {
     return new Promise((resolve, reject) => {
         const utterance = new SpeechSynthesisUtterance(text);
 
-        utterance.lang = "zh-CN";
+        utterance.lang = voice.lang;
         utterance.voice = voice;
-        utterance.rate = options.rate ?? 0.75;
-        utterance.pitch = 1;
+        utterance.rate = configuration.rate;
+        utterance.pitch = configuration.pitch;
         utterance.volume = options.volume ?? 1;
 
         let settled = false;
@@ -109,6 +93,7 @@ export function speakMandarin(text, options = {}) {
             else finish(false, new Error(event.error));
         };
         try {
+            options.onConfiguration?.(configuration);
             window.speechSynthesis.speak(utterance);
         } catch (error) {
             finish(false, error);

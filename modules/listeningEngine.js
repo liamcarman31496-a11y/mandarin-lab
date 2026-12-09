@@ -81,6 +81,7 @@ export function createListeningSession(category, {
     let index = 0;
     let playbackCount = 0;
     let playback = { normal: 0, slow: 0 };
+    const configurations = new Map();
     let assisted = false;
     let started = performance.now();
     let pending = false;
@@ -96,10 +97,16 @@ export function createListeningSession(category, {
         get saving() { return pending; },
         get saveError() { return persistenceError; },
         get latest() { return attempts.findLast(attempt => attempt.index === index); },
-        heard(speed = "normal") {
+        heard(speed = "normal", configuration) {
             if (!exercises[index] || pending || !Object.hasOwn(playback, speed)) return;
             playbackCount++;
             playback[speed]++;
+            if (configuration) {
+                const key = JSON.stringify([speed, configuration]);
+                const previous = configurations.get(key);
+                if (previous) previous.count++;
+                else configurations.set(key, { ...configuration, speed, count: 1 });
+            }
         },
         hint() { if (!this.latest && this.current?.stimulus.category !== "tone-benchmark") assisted = true; },
         async submit(answer) {
@@ -121,6 +128,7 @@ export function createListeningSession(category, {
                 correction: attemptNumber > 1,
                 hintRequested: assisted,
                 playback: { ...playback },
+                ...(configurations.size ? { audioConfigurations: [...configurations.values()] } : {}),
                 ...(curriculum ? {
                     curriculumActivityId: curriculum.activityId,
                     competency: competencyEvidence("phonetics.perception",
@@ -160,6 +168,7 @@ export function createListeningSession(category, {
             };
             attempts.push(attempt);
             playback = { normal: 0, slow: 0 };
+            configurations.clear();
             await this.save(payload);
             return true;
         },
@@ -183,6 +192,7 @@ export function createListeningSession(category, {
             index++;
             playbackCount = 0;
             playback = { normal: 0, slow: 0 };
+            configurations.clear();
             assisted = false;
             started = performance.now();
             return true;

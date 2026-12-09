@@ -11,14 +11,15 @@ export function mountDailyStudy(container, inputs) {
     const panel = container.querySelector("[data-daily-study]");
     const host = panel.querySelector("[data-daily-items]");
     let duration = inputs.studyDuration ?? 20;
+    const choices = [...new Set([...STUDY_DURATIONS, duration, ...(inputs.goals ? [inputs.goals.short, inputs.goals.daily] : [])])].sort((a, b) => a - b);
     let preferenceError = "";
     let change = 0;
     function render() {
         const plan = makeDailyPlan({ ...inputs, duration });
         host.innerHTML = `<p class="muted">Choose a time budget. Each activity is optional.</p>
             <div class="phonetics-actions" aria-label="Study time">
-                ${STUDY_DURATIONS.map(minutes => `<button class="button button-outline" data-study-duration="${minutes}"
-                    aria-pressed="${duration === minutes}">${minutes} min</button>`).join("")}
+                ${choices.map(minutes => `<button class="button button-outline" data-study-duration="${minutes}"
+                    aria-pressed="${duration === minutes}">${minutes === inputs.goals?.short ? "Short · " : ""}${minutes} min</button>`).join("")}
             </div>
             <p class="muted" role="status" data-duration-status>${plan.minutes} minutes suggested ${preferenceError}</p>
             <ol class="daily-plan-list">${plan.tasks.map(task => `<li>

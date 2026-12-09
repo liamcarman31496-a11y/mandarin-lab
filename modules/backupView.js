@@ -3,6 +3,7 @@ import { escapeHTML } from "./lessonStages.js";
 
 const escape = escapeHTML;
 const storeNames = {
+    study: "Days with measured study time",
     packs: "Content packs", vocabulary: "Vocabulary", lessons: "Lessons", grammar: "Grammar",
     sentences: "Sentences", progress: "Progress records", reviews: "Review records",
     attempts: "Learning attempts", settings: "Settings"

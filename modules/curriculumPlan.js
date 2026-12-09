@@ -1,3 +1,4 @@
+import { validStudyDuration } from "./studyPace.js";
 import { getCompetency, EVIDENCE_STAGES } from "./competencies.js";
 import { competencyEvidence } from "./competencyEvidence.js";
 import { validateCurriculum } from "./curriculum.js";
@@ -5,7 +6,7 @@ import { CURRICULUM_TRACKS, PHONETICS_LESSONS } from "./phoneticsCurriculumData.
 import { LISTENING_CATEGORIES } from "./listeningData.js";
 import { TONE_STAGES } from "./toneTraining.js";
 import { SENTENCE_PRACTICE_TYPE, SENTENCE_REVIEW_DELAY } from "./sentencePractice.js";
-import { recommendToneTraining, toneDiagnostics } from "./toneDiagnostics.js";
+import { comparableToneObservations, recommendToneTraining, toneDiagnostics } from "./toneDiagnostics.js";
 
 export const CURRICULUM_VERSION = 1;
 export const STUDY_DURATIONS = [10, 20, 30];
@@ -119,13 +120,14 @@ export function makeDailyPlan({
     duration = 20, due = 0, packLessons = [], progress = new Map(), attempts = [], sentenceAvailable = false,
     now = Date.now(), policy = PLAN_POLICY
 } = {}) {
-    if (!STUDY_DURATIONS.includes(duration)) throw new RangeError("Unknown study duration.");
+    if (!validStudyDuration(duration)) throw new RangeError("Unknown study duration.");
     const recent = attempts.filter(row => {
         const age = now - Date.parse(row.recordedAt);
         return age >= 0 && age <= policy.recentDays * dayMs;
     });
     const diagnostics = toneDiagnostics(recent);
-    const contextAttempts = diagnostics.observations.filter(row => row.context === "word" && !row.correction && !row.assisted);
+    const contextAttempts = comparableToneObservations(diagnostics.observations)
+        .filter(row => row.context === "word" && !row.correction && !row.assisted);
     const second = contextAttempts.flatMap(row => row.scored.filter(item => item.position === 1));
     const difficultSecond = second.length >= policy.minContextAnswers &&
         second.filter(item => item.expected === item.submitted).length / second.length < policy.lowContextAccuracy;
@@ -154,7 +156,7 @@ export function makeDailyPlan({
     }
     if (due > 0) add({
         id: "reviews", title: "Review due vocabulary", go: "vocabulary",
-        minutes: Math.min(Math.ceil(due / 2), duration === 10 ? 3 : 7),
+        minutes: Math.min(Math.ceil(due / 2), duration <= 10 ? 3 : Math.min(duration - 4, 7)),
         reason: `${due} due cards. Stop at the suggested time if needed.`
     });
     if (next) add({

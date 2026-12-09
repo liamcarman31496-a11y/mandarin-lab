@@ -25,7 +25,7 @@ export function renderListening(options = {}) {
             <button class="button button-outline" data-go="tones">Tone explorer</button>
             ${origin ? `<button class="button button-outline" data-go="curriculum" data-lesson="${origin.id}">Back to lesson</button>` : ""}</div>
         </header>
-        <p class="muted">Practice with provisional browser speech. Scores depend on the voice used. Slower playback can change its phrasing.</p>
+        <p class="muted">Practice with provisional browser speech. Scores depend on the voice used. Scored playback uses fixed normal and slow rates and default pitch. Slower speech can change phrasing.</p>
         <div class="card" data-listening-host></div>
         <section class="card" data-tone-recommendation hidden></section>
         <details class="card" data-tone-diagnostics>
@@ -250,9 +250,10 @@ export function mountListening(container, options = {}) {
             const speed = action === "slow" ? "slow" : "normal";
             render('[data-listen="play"]');
             try {
-                const completed = await player.play(exercise.source, speed);
+                let configuration;
+                const completed = await player.play(exercise.source, speed, actual => { configuration = actual; });
                 if (!active || session?.current !== exercise || request !== playbackRequest) return;
-                if (completed) session.heard(speed);
+                if (completed) session.heard(speed, configuration);
                 audioMessage = completed ? "" : "Playback interrupted. Tap Play to try again.";
             } catch (error) {
                 if (!active || session?.current !== exercise || request !== playbackRequest) return;

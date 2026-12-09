@@ -18,6 +18,21 @@ function answerDigits(value) {
     return typeof value === "string" && /^[1-4]{1,2}$/.test(value) ? [...value].map(Number) : [];
 }
 
+function playbackProfile(configurations) {
+    if (!Array.isArray(configurations) || !configurations.length) return null;
+    const keys = configurations.map(item => item && typeof item.name === "string" &&
+        typeof item.lang === "string" && typeof item.uri === "string" &&
+        Number.isFinite(item.rate) && Number.isFinite(item.pitch)
+        ? JSON.stringify([item.name, item.lang, item.uri, item.rate, item.pitch]) : null);
+    return keys.every(key => key && key === keys[0]) ? keys[0] : "mixed";
+}
+
+export function comparableToneObservations(rows) {
+    const latest = rows.filter(row => !row.correction && row.audioProfile && row.audioProfile !== "mixed")
+        .reduce((recent, row) => !recent || row.date >= recent.date ? row : recent, null);
+    return rows.filter(row => (row.audioProfile ?? null) === (latest?.audioProfile ?? null));
+}
+
 // Legacy pair answers contain both choices even when the overall answer was wrong.
 export function toneObservation(attempt) {
     const task = attempt.metadata?.toneTask;
@@ -61,6 +76,7 @@ export function toneObservation(attempt) {
         scaffolded: Boolean(supplied),
         assisted: attempt.assistance !== "none" || Boolean(supplied),
         hint: attempt.metadata?.hintRequested ?? (attempt.attemptNumber === 1 && attempt.assistance === "partial"),
+        audioProfile: playbackProfile(attempt.metadata?.audioConfigurations),
         speed: normal ? slow ? "both" : "normal" : slow ? "slow" : "unknown",
         replays: Number.isInteger(attempt.metadata?.replayCount) && attempt.metadata.replayCount >= 0
             ? attempt.metadata.replayCount : null,
@@ -83,6 +99,7 @@ export function toneDiagnostics(attempts) {
     const corrections = bucket();
     const assistance = { independent: bucket(), assisted: bucket() };
     const speed = { normal: bucket(), slow: bucket(), both: bucket(), unknown: bucket() };
+    const profiles = new Map();
     const replay = { none: bucket(), withReplay: bucket(), unknown: bucket(), total: 0 };
     const matrices = Array.from({ length: 2 }, () =>
         Array.from({ length: 4 }, () => Array(4).fill(0))
@@ -98,6 +115,8 @@ export function toneDiagnostics(attempts) {
         }
         record(assistance[row.assisted ? "assisted" : "independent"], row.correct);
         record(speed[row.speed], row.correct);
+        if (!profiles.has(row.audioProfile)) profiles.set(row.audioProfile, bucket());
+        record(profiles.get(row.audioProfile), row.correct);
         record(replay[row.replays === null ? "unknown" : row.replays > 0 ? "withReplay" : "none"], row.correct);
         replay.total += row.replays ?? 0;
         hints += Number(row.hint);
@@ -123,12 +142,12 @@ export function toneDiagnostics(attempts) {
             record(neighbors.get(key), correct);
         }
     }
-    return { observations, first, second, pairs, isolated, corrections, assistance, speed, replay,
+    return { observations, first, second, pairs, isolated, corrections, assistance, speed, profiles, replay,
         matrices, neighbors: [...neighbors.values()], toneAccuracy, sessions: [...sessions.values()], hints };
 }
 
 export function recommendToneTraining(observations, limits = DIAGNOSTIC_THRESHOLDS) {
-    const first = observations.filter(row => !row.correction && row.sessionId);
+    const first = comparableToneObservations(observations).filter(row => !row.correction && row.sessionId);
     const sessionIds = [...new Set(first.map(row => row.sessionId))];
     const recent = first.filter(row => sessionIds.slice(-limits.recentSessions).includes(row.sessionId));
     // Unknown historical playback can inform trends but supplies no normal-speed gate evidence.

@@ -3,10 +3,10 @@
    ======================================== */
 
 const DB_NAME = "MandarinLab";
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 export const DB_STORES = Object.freeze([
     "packs", "vocabulary", "lessons", "grammar", "sentences",
-    "progress", "reviews", "attempts", "settings"
+    "progress", "reviews", "attempts", "settings", "study"
 ]);
 
 let databasePromise = null;

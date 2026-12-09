@@ -65,12 +65,21 @@ import { renderCurriculumStudy, mountCurriculumStudy } from "./modules/curriculu
 import { renderDailyStudy, mountDailyStudy } from "./modules/dailyStudyView.js";
 import { renderSentencePractice, mountSentencePractice } from "./modules/sentencePracticeView.js";
 import { buildSentencePractice } from "./modules/sentencePractice.js";
-import { phoneticsProgress } from "./modules/curriculumPlan.js";
+import { phoneticsProgress, mapCurriculumEvidence } from "./modules/curriculumPlan.js";
 
 import { renderBackup, mountBackup } from "./modules/backupView.js";
 import { loadStudyDuration } from "./modules/studySettings.js";
 import { checkForAppUpdate, initializeMobileShell, subscribePwa } from "./modules/pwaClient.js";
 
+import { loadAudioPreferences } from "./modules/audioPreferences.js";
+import { renderAudioPreferences, mountAudioPreferences } from "./modules/audioPreferencesView.js";
+import { createStudyTracker, installStudyTracking, STUDY_ROUTES } from "./modules/studyTime.js";
+import { loadStudyGoals, STUDY_GOALS } from "./modules/studyPace.js";
+import { renderCompactPace, renderStudyPace, mountStudyPace } from "./modules/studyPaceView.js";
+import { summarizeCompetencyEvidence } from "./modules/competencyEvidence.js";
+import { PHONETICS_LESSONS } from "./modules/phoneticsCurriculumData.js";
+
+const tracker = createStudyTracker();
 const pageContent = document.getElementById("page-content");
 
 const navButtons = document.querySelectorAll(
@@ -82,6 +91,7 @@ let navigationId = 0;
 let unmountPhoneticsPage = null;
 
 let dailyInputs = {};
+let paceInputs;
 let restoringData = false;
 
 let statistics = {
@@ -119,6 +129,7 @@ async function initialize() {
 
     try {
         await openDatabase();
+        await loadAudioPreferences();
 
         const starterPack = await getRecord(
             "packs",
@@ -170,7 +181,7 @@ async function refreshStatistics() {
         queue,
         attempts,
         progressRecords,
-        studyDuration
+        studyDuration, goals, time
     ] = await Promise.all([
         getAllRecords("vocabulary"),
         getCurriculumProgress(),
@@ -178,7 +189,9 @@ async function refreshStatistics() {
         getReviewQueue({ now }),
         getAttempts(),
         getAllRecords("progress"),
-        loadStudyDuration().catch(() => 20)
+        loadStudyDuration().catch(() => 20),
+        loadStudyGoals().catch(() => STUDY_GOALS),
+        getAllRecords("study")
     ]);
 
     if (requestId !== navigationId) return;
@@ -201,10 +214,17 @@ async function refreshStatistics() {
     const states = new Map(curriculum.map(entry => [entry.lesson.id, entry.state]));
     const sentencePreview = buildSentencePractice({ words, lessons: curriculum.map(entry => entry.lesson),
         progress: progressRecords, attempts }, { size: 1 });
+    const phonetics = phoneticsProgress(progressRecords);
+    const overdue = queue.due.filter(card => new Date(card.progress.nextReviewAt) < dayStart).length;
+    paceInputs = { goals, time, completed: completedLessons, lessonCount: curriculum.length,
+        phoneticsCompleted: PHONETICS_LESSONS.filter(lesson => phonetics.get(lesson.id)?.state === "completed").length,
+        phoneticsCount: PHONETICS_LESSONS.length, reviewsToday: new Set(todayReviews.map(row => row.itemId)).size,
+        dueToday: queue.counts.due - overdue, overdue,
+        competencies: summarizeCompetencyEvidence(mapCurriculumEvidence(attempts)) };
     dailyInputs = {
-        studyDuration,
+        studyDuration, goals,
         sentenceAvailable: sentencePreview.available > 0,
-        due: queue.counts.due, attempts, progress: phoneticsProgress(progressRecords),
+        due: queue.counts.due, attempts, progress: phonetics,
         packLessons: curriculum.map(entry => ({
             ...entry,
             available: entry.state !== LESSON_STATES.NOT_STARTED ||
@@ -285,6 +305,7 @@ function renderToday() {
                 </p>
             </div>
 
+            ${renderCompactPace(paceInputs)}
             ${renderDailyStudy()}
             <div class="hero-card">
                 <span class="eyebrow">
@@ -649,11 +670,16 @@ function renderMore() {
             <article class="card">
                 <h3>Offline and installation</h3>
                 <p role="status" data-pwa-status></p>
-                <p class="muted">On iPhone, open the private HTTPS address in Safari and choose Share → Add to Home Screen. Offline speech depends on the voices installed on your device.</p>
+                <p class="muted">On iPhone, open Mandarin Lab in Safari and choose Share → Add to Home Screen. Offline speech depends on the voices installed on your device.</p>
                 <div class="phonetics-actions">
                     <button class="button button-outline" data-pwa-update>Check for update</button>
                     <a class="button button-outline" href="./deployment/DATA-NOTICES.txt">Data and license notices</a>
                 </div>
+            </article>
+            <article class="card">
+                <h3>Audio preferences</h3>
+                <p>Choose and preview a Mandarin voice, speech rate and pitch.</p>
+                <button class="button button-outline" data-go="audio-preferences">Audio preferences</button>
             </article>
             <article class="card">
                 <h3>Learning data</h3>
@@ -736,6 +762,8 @@ const pages = {
 
     more: renderMore,
     backup: renderBackup,
+    "audio-preferences": renderAudioPreferences,
+    "study-pace": () => renderStudyPace(paceInputs),
 
     practice: renderSentencePractice,
 
@@ -763,6 +791,7 @@ async function navigate(page, options = {}) {
     }
 
     const requestId = ++navigationId;
+    tracker.activate();
 
     unmountVocabulary();
     unmountLessons();
@@ -775,8 +804,9 @@ async function navigate(page, options = {}) {
 
     navButtons.forEach(button => {
         const activePage =
-            ["progress", "library", "backup"].includes(page)
+            ["progress", "library", "backup", "audio-preferences"].includes(page)
                 ? "more"
+                : page === "study-pace" ? "today"
                 : page === "curriculum" ? "lessons"
                 : ["initials", "finals", "syllables", "tones", "listening"].includes(page)
                     ? "phonetics"
@@ -816,7 +846,8 @@ async function navigate(page, options = {}) {
             }
 
         } else {
-            if (page === "today") {
+            if (page === "today" || page === "study-pace") {
+                await tracker.checkpoint();
                 await refreshStatistics();
             }
 
@@ -827,6 +858,21 @@ async function navigate(page, options = {}) {
             pageContent.innerHTML = pages[page](options);
             if (page === "today") {
                 mountDailyStudy(pageContent, dailyInputs);
+            } else if (page === "audio-preferences") {
+                unmountPhoneticsPage = mountAudioPreferences(pageContent);
+            } else if (page === "study-pace") {
+                const mountGoals = () => mountStudyPace(pageContent, async () => {
+                    const scroll = window.scrollY;
+                    await refreshStatistics();
+                    if (requestId !== navigationId) return;
+                    const focused = pageContent.querySelector("[data-study-goals]").contains(document.activeElement);
+                    pageContent.innerHTML = renderStudyPace(paceInputs);
+                    mountGoals();
+                    if (focused) pageContent.querySelector("[data-study-goals] button").focus({ preventScroll: true });
+                    pageContent.querySelector("[data-goal-status]").textContent = "Study goals saved.";
+                    window.scrollTo(0, scroll);
+                });
+                mountGoals();
             } else if (page === "backup") {
                 unmountPhoneticsPage = mountBackup(pageContent, value => {
                     restoringData = value;
@@ -865,6 +911,7 @@ async function navigate(page, options = {}) {
                 unmountPhoneticsPage = mountSentencePractice(pageContent, options);
             }
         }
+        if (requestId === navigationId) tracker.activate(STUDY_ROUTES[page], !document.hidden);
 
     } catch (error) {
         console.error(error);
@@ -927,5 +974,6 @@ pageContent.addEventListener("click", event => {
 });
 
 
+installStudyTracking(tracker, pageContent);
 initializeMobileShell();
 initialize();

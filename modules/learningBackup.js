@@ -3,7 +3,20 @@ import { DB_STORES, DB_VERSION, openDatabase } from "./database.js";
 import { validatePack } from "./content.js";
 import { SCHEDULER_VERSION } from "./scheduler.js";
 
-export const BACKUP_SCHEMA = 1;
+import { validStudyRow } from "./studyTime.js";
+import { validStudyDuration, validStudyGoals } from "./studyPace.js";
+import { validAudioPreferences } from "./audioPreferences.js";
+
+export const BACKUP_SCHEMA = 2;
+const LEGACY_STORES = DB_STORES.filter(name => name !== "study");
+
+function normalizeBackup(backup) {
+    if (!plain(backup) || backup.schemaVersion !== 1 || backup.databaseVersion !== 2) return backup;
+    expect(sameKeys(backup.stores, LEGACY_STORES) && sameKeys(backup.counts, LEGACY_STORES),
+        "A legacy backup must include all nine original database stores.");
+    return { ...backup, schemaVersion: BACKUP_SCHEMA, databaseVersion: DB_VERSION,
+        stores: { ...backup.stores, study: [] }, counts: { ...backup.counts, study: 0 } };
+}
 export const MAX_BACKUP_BYTES = 64 * 1024 * 1024;
 const FORMAT = "mandarin-lab-learning-backup";
 const contentStores = ["vocabulary", "lessons", "grammar", "sentences"];
@@ -107,13 +120,14 @@ function validateProgress(row, ids, warnings) {
     }
 }
 
-export async function inspectLearningBackup(backup) {
+export async function inspectLearningBackup(candidate) {
+    const backup = normalizeBackup(candidate);
     expect(plain(backup) && backup.format === FORMAT && backup.schemaVersion === BACKUP_SCHEMA,
         "Unsupported Mandarin Lab backup format or version.");
     expect(versionIsSupported(backup.appVersion), "This backup needs a compatible or newer version of Mandarin Lab.");
     expect(backup.databaseVersion === DB_VERSION && iso(backup.exportedAt), "Invalid database version or export timestamp.");
     expect(sameKeys(backup.stores, DB_STORES) && sameKeys(backup.counts, DB_STORES),
-        "Backup must include all nine database stores.");
+        "Backup must include all ten database stores.");
     const ids = {};
     for (const store of DB_STORES) {
         const records = backup.stores[store];
@@ -171,7 +185,12 @@ export async function inspectLearningBackup(backup) {
             plain(row.metadata), `Invalid learning evidence record: ${row.id}.`);
     }
     const duration = stores.settings.find(row => row.id === "study-duration");
-    expect(!duration || [10, 20, 30].includes(duration.minutes), "Invalid saved study duration.");
+    expect(!duration || validStudyDuration(duration.minutes), "Invalid saved study duration.");
+    const goals = stores.settings.find(row => row.id === "study-goals");
+    const audio = stores.settings.find(row => row.id === "audio-preferences");
+    expect(!goals || validStudyGoals(goals), "Invalid saved study goals.");
+    expect(!audio || validAudioPreferences(audio), "Invalid saved audio preferences.");
+    expect(stores.study.every(validStudyRow), "Invalid measured study time.");
     return { exportedAt: backup.exportedAt, counts: { ...backup.counts },
         packs: stores.packs.map(({ id, title, version }) => ({ id, title, version })), warnings };
 }
@@ -206,7 +225,7 @@ function snapshotTransaction(db, replacement) {
                     result = makeLearningBackup(captured);
                     if (!replacement) return;
                     // Queue every clear and insertion while this transaction is
-                    // active. A request failure rolls back all nine stores.
+                    // active. A request failure rolls back every store.
                     for (const storeName of DB_STORES) {
                         const store = transaction.objectStore(storeName);
                         store.clear();
@@ -227,7 +246,7 @@ export async function exportLearningData() {
 
 export async function replaceLearningData(candidate) {
     // Isolate the confirmed values from subsequent UI edits while validation runs.
-    const backup = snapshotJSON(candidate);
+    const backup = normalizeBackup(snapshotJSON(candidate));
     await inspectLearningBackup(backup);
     return snapshotTransaction(await openDatabase(), backup);
 }
